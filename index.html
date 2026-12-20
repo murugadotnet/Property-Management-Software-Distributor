@@ -46,7 +46,7 @@
     body {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       scroll-behavior: smooth;
     }
 
@@ -66,17 +66,36 @@
       padding: 0 24px;
     }
 
-    /* Brand Navbar */
+    /* Brand Navbar (Fixed & Floating on Scroll) */
     .brand-navbar {
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 1000;
       padding: 12px 0;
       width: 100%;
+      transition: top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-radius 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  padding 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.28s ease,
+                  background 0.28s ease;
+    }
+
+    .brand-navbar.is-scrolled {
+      top: 12px;
+      width: calc(100% - 32px);
+      max-width: 1200px;
+      border-radius: 16px;
+      padding: 10px 0;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(99, 102, 241, 0.18);
     }
 
     .nav-container {
@@ -241,7 +260,7 @@
     header.hero {
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
       color: #fff;
-      padding: 70px 0 55px;
+      padding: 126px 0 55px;
       position: relative;
       overflow: hidden;
       width: 100%;
@@ -1014,16 +1033,45 @@
         padding: 10px 0;
       }
 
+      .brand-navbar.is-scrolled {
+        top: 8px;
+        width: calc(100% - 16px);
+        border-radius: 12px;
+        padding: 8px 0;
+      }
+
+      .nav-container {
+        gap: 8px;
+      }
+
       .brand-brand {
         gap: 8px;
       }
 
+      .logo-box {
+        padding: 3px 6px;
+        border-radius: 8px;
+      }
+
       .brand-logo-img {
-        height: 28px;
+        height: 26px;
       }
 
       .brand-title-main {
-        font-size: 1rem;
+        font-size: 0.94rem;
+      }
+
+      .brand-actions {
+        gap: 6px;
+      }
+
+      .hide-xs {
+        display: none;
+      }
+
+      .nav-link-pricing {
+        padding: 5px 8px;
+        font-size: 0.76rem;
       }
 
       .pill-local-first {
@@ -1031,8 +1079,8 @@
       }
 
       .btn-demo-nav {
-        padding: 6px 12px;
-        font-size: 0.78rem;
+        padding: 6px 10px;
+        font-size: 0.76rem;
       }
 
       .hero-brand-badge {
@@ -1059,7 +1107,7 @@
       }
 
       header.hero {
-        padding: 45px 0 35px;
+        padding: 100px 0 35px;
       }
 
       .hero-stats {
@@ -1133,11 +1181,15 @@
 
       .brand-navbar {
         position: static !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
         box-shadow: none !important;
         border-bottom: 2px solid #312e81 !important;
         background: #1e1b4b !important;
         padding: 10px 16px !important;
-        border-radius: 12px;
+        border-radius: 12px !important;
         margin-bottom: 16px;
       }
 
@@ -1356,10 +1408,10 @@
         </div>
       </div>
       <div class="brand-actions">
-        <a href="#pricing" class="nav-link-pricing">Plans &amp; Pricing</a>
+        <a href="#pricing" class="nav-link-pricing"><span class="hide-xs">Plans &amp; </span>Pricing</a>
         <span class="pill-local-first">⚡ 100% Local-First ERP</span>
         <a href="https://wa.me/916382176848?text=Hi%20Muruga.net%20-%20Requesting%20Software%20Demo" target="_blank"
-          class="btn-demo-nav">Book 15-Min Demo →</a>
+          class="btn-demo-nav">Book <span class="hide-xs">15-Min </span>Demo →</a>
       </div>
     </div>
   </nav>
@@ -2333,6 +2385,22 @@
     </div>
 
   </div>
+
+  <script>
+    (function () {
+      const navbar = document.querySelector('.brand-navbar');
+      if (!navbar) return;
+      const toggleFloating = () => {
+        if (window.scrollY > 36) {
+          navbar.classList.add('is-scrolled');
+        } else {
+          navbar.classList.remove('is-scrolled');
+        }
+      };
+      window.addEventListener('scroll', toggleFloating, { passive: true });
+      toggleFloating();
+    })();
+  </script>
 
 </body>
 
